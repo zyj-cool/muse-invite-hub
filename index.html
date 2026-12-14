@@ -3,165 +3,272 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muse 邀请码互助站 · zyj-cool</title>
-  <meta name="description" content="社区共享的 Muse 邀请码目录。快速查看、复制邀请码并提交你自己的码。">
+  <title>Muse 邀请码互助站 · 社区共享邀请码</title>
+  <meta name="description" content="社区共享的 Muse 邀请码目录。发布你自己的邀请码，反馈能不能用，自动下架失效邀请码。">
   <style>
     :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1c1f2b;
-      --muted: #626a7d;
-      --line: #e4e7ef;
-      --accent: #4f46e5;
-      --accent-soft: #eef0ff;
-      --shadow: 0 6px 24px rgba(28, 31, 43, .06);
+      --bg: #f6f7fb; --card: #fff; --text: #1c1f2b; --muted: #626a7d;
+      --line: #e4e7ef; --accent: #4f46e5; --accent-soft: #eef0ff;
+      --ok: #0f9d58; --ok-soft: #e8f6ee; --bad: #d93025; --bad-soft: #fdecea;
+      --warn: #b06000; --warn-soft: #fff4e5; --shadow: 0 6px 24px rgba(28,31,43,.06);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.6;
-    }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
-    header { text-align: center; margin-bottom: 36px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -.02em; }
-    .sub { color: var(--muted); margin: 0 0 24px; }
-    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 10px; padding: 10px 18px; font-size: .95rem;
-      text-decoration: none; cursor: pointer; border: 1px solid transparent;
-      font-weight: 600; transition: transform .12s ease, background .12s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #4338ca; }
-    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--line); }
-    .btn-ghost:hover { background: #fafbff; }
-    .section-title { font-size: 1.05rem; margin: 0 0 14px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-      padding: 20px; box-shadow: var(--shadow);
-    }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .badge {
-      display: inline-block; background: var(--accent-soft); color: var(--accent);
-      font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    }
-    .code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.9rem; font-weight: 700; letter-spacing: .08em; margin: 14px 0 4px;
-    }
-    .note { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
-    .meta { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
-    .card-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .card-actions .btn { flex: 1; padding: 8px 12px; font-size: .9rem; }
-    .copied { background: var(--accent-soft) !important; color: var(--accent) !important; border-color: transparent !important; }
-    .tip {
-      background: #fff8e8; border: 1px solid #f4e3bd; color: #6b5522;
-      border-radius: 12px; padding: 14px 16px; font-size: .9rem; margin-bottom: 28px;
-    }
-    footer { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 44px; }
-    a { color: var(--accent); }
-    #toast {
-      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
-      background: #1c1f2b; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: .9rem; opacity: 0; pointer-events: none; transition: .2s ease;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { max-width:960px; margin:0 auto; padding:44px 20px 64px; }
+    header { text-align:center; margin-bottom:28px; }
+    h1 { font-size:2rem; margin:0 0 8px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      border-radius:10px; padding:9px 16px; font-size:.92rem; font-weight:600;
+      border:1px solid transparent; cursor:pointer; background:none; transition:.12s; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#4338ca; }
+    .btn-ghost { background:var(--card); color:var(--text); border-color:var(--line); }
+    .btn-ghost:hover { background:#fafbff; }
+    .btn-ok { background:var(--ok-soft); color:var(--ok); border-color:#bfe3ce; }
+    .btn-bad { background:var(--bad-soft); color:var(--bad); border-color:#f3c9c5; }
+    .btn:disabled { opacity:.55; cursor:default; transform:none; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:14px;
+      padding:20px; box-shadow:var(--shadow); margin-bottom:28px; }
+    .panel h2 { margin:0 0 4px; font-size:1.15rem; }
+    .panel .hint { color:var(--muted); font-size:.85rem; margin:0 0 16px; }
+    form { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    label { display:block; font-size:.82rem; font-weight:600; margin-bottom:5px; }
+    input, select, textarea { width:100%; padding:9px 11px; border:1px solid var(--line);
+      border-radius:9px; font:inherit; font-size:.92rem; background:#fff; color:var(--text); }
+    textarea { min-height:62px; resize:vertical; }
+    .full { grid-column:1 / -1; }
+    .tip { background:#fff8e8; border:1px solid #f4e3bd; color:#6b5522;
+      border-radius:12px; padding:13px 16px; font-size:.9rem; margin-bottom:24px; }
+    .section-title { font-size:1.05rem; margin:0 0 14px; }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+      padding:18px; box-shadow:var(--shadow); }
+    .card.dim { opacity:.78; background:#fbfbfd; }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .badge { font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:999px; }
+    .badge.ok { background:var(--ok-soft); color:var(--ok); }
+    .badge.warn { background:var(--warn-soft); color:var(--warn); }
+    .badge.bad { background:var(--bad-soft); color:var(--bad); }
+    .badge.neutral { background:#eef0f4; color:#5a6070; }
+    .meta { font-size:.78rem; color:var(--muted); }
+    .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:1.8rem; font-weight:700; letter-spacing:.08em; margin:12px 0 4px; }
+    .note { color:var(--muted); font-size:.88rem; margin:0 0 12px; }
+    .counts { font-size:.82rem; margin:10px 0; display:flex; gap:14px; }
+    .counts b.good { color:var(--ok); } .counts b.bad { color:var(--bad); }
+    .card-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .card-actions .btn { flex:1 1 44%; padding:7px 10px; font-size:.86rem; }
+    .foot-row { border-top:1px solid var(--line); padding-top:10px; margin-top:12px;
+      display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .copied { background:var(--accent-soft); color:var(--accent); border-color:transparent; }
+    .empty { color:var(--muted); font-size:.9rem; padding:18px; text-align:center;
+      border:1px dashed var(--line); border-radius:12px; }
+    .status-line { font-size:.85rem; margin-bottom:14px; color:var(--muted); }
+    .status-line.error { color:var(--bad); }
+    footer { text-align:center; color:var(--muted); font-size:.82rem; margin-top:44px; }
+    a { color:var(--accent); }
+    #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px);
+      background:#1c1f2b; color:#fff; padding:10px 18px; border-radius:999px;
+      font-size:.9rem; opacity:0; pointer-events:none; transition:.2s; z-index:9; }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>✦ Muse 邀请码互助站</h1>
-      <p class="sub">分享火花 — 社区共享的 Muse 邀请码目录</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener">加入 Muse</a>
-        <a class="btn btn-ghost" href="https://github.com/zyj-cool/muse-invite-hub/issues/new?template=share-code.yml" target="_blank" rel="noopener">提交邀请码</a>
-      </div>
-    </header>
-
-    <div class="tip">
-      在加入后的 <strong>48 小时内</strong>通过「设置」兑现邀请码，双方各得 10 亿个 Muse 词元。邀请码不保证可用，请以 Muse 官方规则为准。
+<div class="wrap">
+  <header>
+    <h1>✦ Muse 邀请码互助站</h1>
+    <p class="sub">发布你自己的邀请码 · 反馈能不能用 · 失效自动下架</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener">加入 Muse</a>
+      <a class="btn btn-ghost" href="#submit">发布我的邀请码</a>
     </div>
+  </header>
 
-    <h2 class="section-title">邀请码目录 <span id="count"></span></h2>
-    <div class="grid" id="cards"></div>
-
-    <footer>
-      独立社区项目，与 Muse / Meta 无关联 ·
-      <a href="https://github.com/zyj-cool/muse-invite-hub">GitHub</a> ·
-      <a href="https://github.com/zyj-cool/muse-invite-hub/issues">反馈</a>
-    </footer>
+  <div class="tip">
+    加入后 <strong>48 小时内</strong>在「设置」中兑现邀请码，双方各得 10 亿 Muse 词元。
+    邀请码是否可用取决于 Muse 官方规则与名额，本站反馈不代表官方验证。
   </div>
 
-  <div id="toast" role="status" aria-live="polite"></div>
+  <section class="panel" id="submit">
+    <h2>发布 / 反馈</h2>
+    <p class="hint">提交后立即展示。反馈累计 2 条「不能用」且多于「能用」时，邀请码会自动从主列表下架。</p>
+    <form id="codeForm">
+      <div>
+        <label for="f-code">邀请码（6 位字母或数字）</label>
+        <input id="f-code" name="code" maxlength="6" placeholder="A7MOPS" required pattern="[A-Za-z0-9]{6}">
+      </div>
+      <div>
+        <label for="f-name">你的称呼（可选）</label>
+        <input id="f-name" name="name" maxlength="40" placeholder="例如：你的 GitHub 昵称">
+      </div>
+      <div>
+        <label for="f-source">来源</label>
+        <select id="f-source" name="source">
+          <option>网页提交</option><option>GitHub</option><option>Threads</option>
+          <option>X (Twitter)</option><option>Telegram</option><option>其他</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="f-note">备注（可选，200 字内）</label>
+        <textarea id="f-note" name="note" maxlength="200" placeholder="兑换时限、名额说明等；请勿承诺奖励"></textarea>
+      </div>
+      <div class="full"><button class="btn btn-primary" type="submit">发布邀请码</button></div>
+    </form>
+  </section>
 
-  <script>
-    const fallback = {
-      codes: [{
-        code: "A7MOPS", source: "GitHub", owner: "zyj-cool",
-        profile: "https://github.com/zyj-cool",
-        note: "在加入后的 48 小时内通过「设置」兑现，双方各得 10 亿个 Muse 词元。",
-        join_url: "https://muse.ai/join", listed_at: "2026-12-14"
-      }]
-    };
+  <div class="status-line" id="status">正在加载邀请码…</div>
+  <h2 class="section-title">可用邀请码 <span id="count"></span></h2>
+  <div class="grid" id="cards"></div>
 
-    function card(item) {
-      const el = document.createElement("article");
-      el.className = "card";
-      el.innerHTML = `
-        <div class="card-top">
-          <span class="badge">${item.source || "社区"}</span>
-          <span class="meta">收录 ${item.listed_at || "-"}</span>
-        </div>
-        <div class="code">${item.code}</div>
-        <p class="note">${item.note || ""}</p>
-        <div class="card-actions">
-          <button class="btn btn-ghost copy" type="button" data-code="${item.code}">复制邀请码</button>
-          <a class="btn btn-primary" href="${item.join_url || "https://muse.ai/join"}" target="_blank" rel="noopener">打开邀请</a>
-        </div>
-        <div class="meta">来源：<a href="${item.profile || "#"}" target="_blank" rel="noopener">${item.owner || "匿名"}</a></div>`;
-      return el;
+  <div id="hiddenWrap" style="display:none;margin-top:34px">
+    <h2 class="section-title">已下架 / 反馈失效</h2>
+    <div class="grid" id="hiddenCards"></div>
+  </div>
+
+  <footer>
+    独立社区项目，与 Muse / Meta 无关联 ·
+    <a href="https://github.com/zyj-cool/muse-invite-hub">源码</a> ·
+    <a href="https://github.com/zyj-cool/muse-invite-hub/issues">反馈问题</a>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+  const cloud = WorkBuddyCloud.createWorkBuddyCloud({
+    endpoint: "https://muse-invite-hub.app.workbuddy.host",
+    oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+    publishableKey: "wbpk_UglcJUK4Gdwhvg4zrSb1QE_CMPBS4w7CnDeoddQhgob3NGWjWNZOTtM"
+  });
+
+  const $ = s => document.querySelector(s);
+  const statusEl = $('#status');
+  const AUTO_FAILED = 2;
+
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function countsFor(all, code) {
+    let worked = 0, failed = 0;
+    all.forEach(f => { if (f.code === code) f.verdict === 'worked' ? worked++ : failed++; });
+    return { worked, failed };
+  }
+  function statusOf(item, counts) {
+    if (item.hidden) return 'removed';
+    if (counts.failed >= AUTO_FAILED && counts.failed > counts.worked) return 'unavailable';
+    if (counts.failed > counts.worked) return 'questionable';
+    return 'available';
+  }
+  const BADGE = {
+    available: ['可用','ok'], questionable: ['待核实','warn'],
+    unavailable: ['反馈失效 · 已下架','bad'], removed: ['已下架','neutral']
+  };
+
+  function card(item, counts, status) {
+    const el = document.createElement('article');
+    el.className = 'card' + (status === 'unavailable' || status === 'removed' ? ' dim' : '');
+    const [label, cls] = BADGE[status];
+    const voted = localStorage.getItem('muse-vote-' + item.code);
+    el.innerHTML = `
+      <div class="card-top"><span class="badge ${cls}">${label}</span><span class="meta">${esc(item.source || '社区')}</span></div>
+      <div class="code">${esc(item.code)}</div>
+      <p class="note">${esc(item.note || '')}</p>
+      <div class="counts">
+        <span><b class="good">✓ ${counts.worked}</b> 人能用</span>
+        <span><b class="bad">✗ ${counts.failed}</b> 人不能用</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-ok vote" data-v="worked" data-code="${esc(item.code)}" ${voted ? 'disabled' : ''}>✓ 能用</button>
+        <button class="btn btn-bad vote" data-v="failed" data-code="${esc(item.code)}" ${voted ? 'disabled' : ''}>✗ 不能用</button>
+      </div>
+      <div class="card-actions" style="margin-top:8px">
+        <button class="btn btn-ghost copy" data-code="${esc(item.code)}">复制邀请码</button>
+        <a class="btn btn-primary" href="${esc(item.join_url || 'https://muse.ai/join')}" target="_blank" rel="noopener">打开邀请</a>
+      </div>
+      <div class="foot-row">
+        <span class="meta">由 ${esc(item.owner_name || '匿名')} 分享 · ${new Date(item.created_at).toLocaleDateString('zh-CN')}</span>
+        ${voted ? `<span class="meta">你已反馈：${voted === 'worked' ? '能用' : '不能用'}</span>` : ''}
+      </div>`;
+    return el;
+  }
+
+  function bindActions(root) {
+    root.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+      const code = btn.dataset.code;
+      try { await navigator.clipboard.writeText(code); }
+      catch (_) { const t=document.createElement('textarea'); t.value=code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+      btn.textContent = '已复制 ✓'; btn.classList.add('copied'); toast('已复制 ' + code);
+      setTimeout(() => { btn.textContent='复制邀请码'; btn.classList.remove('copied'); }, 1800);
+    }));
+    root.querySelectorAll('.vote').forEach(btn => btn.addEventListener('click', async () => {
+      const code = btn.dataset.code, verdict = btn.dataset.v;
+      const { error } = await cloud.database.from('code_feedback').insert({ code, verdict }).select();
+      if (error) { toast('反馈失败：' + error.message); return; }
+      localStorage.setItem('muse-vote-' + code, verdict);
+      toast(verdict === 'worked' ? '已反馈：能用，谢谢！' : '已反馈：不能用，已计入下架判断');
+      await load();
+    }));
+  }
+
+  async function load() {
+    statusEl.className = 'status-line'; statusEl.textContent = '正在加载邀请码…';
+    const [codesRes, fbRes] = await Promise.all([
+      cloud.database.from('invite_codes').select('*').order('created_at', { ascending: false }),
+      cloud.database.from('code_feedback').select('code, verdict')
+    ]);
+    if (codesRes.error || fbRes.error) {
+      statusEl.className = 'status-line error';
+      statusEl.textContent = '加载失败：' + (codesRes.error?.message || fbRes.error?.message);
+      return;
     }
+    const codes = codesRes.data || [], fb = fbRes.data || [];
+    const main = $('#cards'), hidden = $('#hiddenCards');
+    main.innerHTML = ''; hidden.innerHTML = '';
+    let shown = 0, hiddenCount = 0;
+    codes.forEach(item => {
+      const counts = countsFor(fb, item.code), status = statusOf(item, counts);
+      const node = card(item, counts, status);
+      if (status === 'unavailable' || status === 'removed') { hidden.appendChild(node); hiddenCount++; }
+      else { main.appendChild(node); shown++; }
+    });
+    if (!shown) main.innerHTML = '<div class="empty">暂无可用邀请码，欢迎发布你自己的。</div>';
+    if (!hiddenCount) hidden.innerHTML = '<div class="empty">暂无下架邀请码。</div>';
+    $('#count').textContent = `(${shown})`;
+    $('#hiddenWrap').style.display = hiddenCount ? 'block' : 'none';
+    statusEl.textContent = `共 ${codes.length} 个邀请码 · ${shown} 个在主列表 · ${hiddenCount} 个已下架`;
+    bindActions(main); bindActions(hidden);
+  }
 
-    function render(data) {
-      const grid = document.getElementById("cards");
-      grid.innerHTML = "";
-      (data.codes || []).forEach(item => grid.appendChild(card(item)));
-      document.getElementById("count").textContent = `(${(data.codes || []).length})`;
-      grid.querySelectorAll(".copy").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const code = btn.dataset.code;
-          try {
-            await navigator.clipboard.writeText(code);
-          } catch (_) {
-            const t = document.createElement("textarea");
-            t.value = code; document.body.appendChild(t); t.select();
-            document.execCommand("copy"); t.remove();
-          }
-          btn.textContent = "已复制 ✓";
-          btn.classList.add("copied");
-          const toast = document.getElementById("toast");
-          toast.textContent = `已复制邀请码 ${code}`;
-          toast.classList.add("show");
-          setTimeout(() => {
-            toast.classList.remove("show");
-            btn.textContent = "复制邀请码";
-            btn.classList.remove("copied");
-          }, 2000);
-        });
-      });
+  $('#codeForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = $('#f-code').value.trim().toUpperCase();
+    const owner_name = $('#f-name').value.trim() || null;
+    const source = $('#f-source').value;
+    const note = $('#f-note').value.trim() || null;
+    if (!/^[A-Z0-9]{6}$/.test(code)) { toast('邀请码必须是 6 位字母或数字'); return; }
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    const { error } = await cloud.database.from('invite_codes').insert({
+      code, owner_name, source, note, join_url: 'https://muse.ai/join'
+    }).select();
+    btn.disabled = false;
+    if (error) {
+      toast(error.code === '23505' ? '这个邀请码已经在列表里了' : '发布失败：' + error.message);
+      return;
     }
+    e.target.reset(); $('#f-source').value = '网页提交';
+    toast('发布成功，邀请码已展示'); await load();
+  });
 
-    fetch("data/invite-codes.json")
-      .then(r => { if (!r.ok) throw new Error("bad response"); return r.json(); })
-      .then(render)
-      .catch(() => render(fallback));
-  </script>
+  load();
+</script>
 </body>
 </html>
