@@ -2,7 +2,9 @@
 
 **分享火花。** 一个社区共享的 [Muse](https://muse.ai/) 邀请码目录，由 [zyj-cool](https://github.com/zyj-cool) 维护。
 
-[浏览网页版](https://zyj-cool.github.io/muse-invite-hub/) · [提交邀请码](https://github.com/zyj-cool/muse-invite-hub/issues/new?template=share-code.yml) · [反馈](https://github.com/zyj-cool/muse-invite-hub/issues)
+[🚀 互动版（可直接发布 / 反馈 / 自动下架）](https://muse-invite-hub.app.workbuddy.host/) · [静态镜像](https://zyj-cool.github.io/muse-invite-hub/) · [提交邀请码](https://github.com/zyj-cool/muse-invite-hub/issues/new?template=share-code.yml) · [反馈](https://github.com/zyj-cool/muse-invite-hub/issues)
+
+> 互动版使用云端存储：任何人都能直接发布邀请码，并对每个码反馈「能用 / 不能用」。累计 2 条「不能用」且多于「能用」时，该码自动从主列表下架并移入「已下架」区。静态镜像仅供查看源码中的清单数据。
 
 > 独立社区项目，与 Muse / Meta 无关联。列表中的邀请码不保证可用、不保证仍有名额，也不构成任何奖励承诺。
 
@@ -34,16 +36,23 @@
 
 ## 提交你的邀请码
 
-不需要写代码：点击 [提交邀请码](https://github.com/zyj-cool/muse-invite-hub/issues/new?template=share-code.yml)，填写邀请码与来源即可。
+**推荐：在[互动版](https://muse-invite-hub.app.workbuddy.host/)页面直接填写表单发布**，提交后立即展示。
+
+也可以用 GitHub Issue：点击 [提交邀请码](https://github.com/zyj-cool/muse-invite-hub/issues/new?template=share-code.yml)，填写邀请码与来源，由维护者合并进静态清单。
 
 - 邀请码为 6 位字母或数字（A–Z、0–9），不带连字符。
 - 请只分享你有权公开、且不属于密码 / 验证码 / 会话令牌的码。
-- 提交即表示你同意该 Issue 公开，并同意把邀请码收录进目录。
-- 收录由维护者手动合并，不做自动验证；格式正确不代表一定能兑换。
+- 提交即表示你同意公开，并同意把邀请码收录进目录。
+- 收录不代表官方验证；格式正确不代表一定能兑换。
 
-## 反馈
+## 反馈与下架
 
-某个码失效、名额已满或信息有误？在 [Issues](https://github.com/zyj-cool/muse-invite-hub/issues) 中新建一个 Issue 说明即可。
+在互动版每张卡片上点「✓ 能用」或「✗ 不能用」即可反馈（同一浏览器每个码只能反馈一次）。
+
+- 统计规则：分别累计「能用 / 不能用」人数，显示在卡片上。
+- 下架规则：累计 **2 条及以上「不能用」且多于「能用」**时，该码自动从主列表移到「已下架 / 反馈失效」区，不再作为推荐展示。数据仍保留，可随时复查。
+- 手动下架：维护者可对 `invite_codes.hidden` 置真，立即下架任意码。
+- GitHub 静态清单的反馈仍走 [Issues](https://github.com/zyj-cool/muse-invite-hub/issues)。
 
 ## 本地预览
 
