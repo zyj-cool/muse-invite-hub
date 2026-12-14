@@ -1,0 +1,54 @@
+name: "✦ 分享一个 Muse 邀请码"
+description: "提交你想公开的 Muse 邀请码"
+title: "[Invite] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先查看[现有邀请码](https://zyj-cool.github.io/muse-invite-hub/)，避免重复。所有 Issue 都是公开的，请不要填写密码、验证码、会话令牌等私密信息。
+
+  - type: input
+    id: invite_code
+    attributes:
+      label: 邀请码
+      description: "6 位字母或数字（A–Z、0–9），不带连字符。多个码请用逗号或空格分隔。"
+      placeholder: "A7MOPS"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: code_source
+    attributes:
+      label: 邀请码来源
+      options:
+        - GitHub（我自己的码）
+        - 其他公开渠道（我看到的码）
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: 来源链接（可选）
+      description: "个人主页、原帖或公开说明链接。"
+      placeholder: "https://github.com/username"
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 备注（可选）
+      description: "例如兑换时限、活动说明。请勿承诺奖励。"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 提交确认
+      options:
+        - label: "我有权公开这个邀请码，并理解此 Issue 是公开的。"
+          required: true
+        - label: "这不是密码、双重验证码、会话令牌或其他私密凭据。"
+          required: true
