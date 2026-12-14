@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muse 邀请码互助站 · 静态名录</title>
+  <meta name="description" content="Muse 邀请码互助站的静态名录；发布与反馈请前往互动版。">
+  <style>
+    :root { --bg:#f6f7fb; --card:#fff; --text:#1c1f2b; --muted:#626a7d; --line:#e4e7ef; --accent:#4f46e5; --accent-soft:#eef0ff; --shadow:0 6px 24px rgba(28,31,43,.06); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); line-height:1.6; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+    header { text-align:center; margin-bottom:28px; }
+    h1 { font-size:2rem; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 22px; }
+    .cta { display:inline-block; background:var(--accent); color:#fff; padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:600; }
+    .notice { background:var(--accent-soft); border:1px solid #dcdcfb; border-radius:12px; padding:14px 16px; font-size:.9rem; margin-bottom:26px; }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:var(--shadow); }
+    .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.9rem; font-weight:700; letter-spacing:.08em; margin:12px 0 4px; }
+    .note { color:var(--muted); font-size:.9rem; margin:0 0 16px; }
+    .meta { font-size:.8rem; color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:9px; padding:8px 14px; font-size:.88rem; font-weight:600; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--text); cursor:pointer; }
+    .btn:hover { background:#fafbff; }
+    .actions { display:flex; gap:8px; margin-top:12px; }
+    .actions .btn { flex:1; }
+    footer { text-align:center; color:var(--muted); font-size:.82rem; margin-top:44px; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>✦ Muse 邀请码互助站</h1>
+    <p class="sub">社区共享邀请码目录 · 静态镜像</p>
+    <a class="cta" href="https://muse-invite-hub.app.workbuddy.host/" target="_blank" rel="noopener">前往互动版：发布邀请码 / 反馈能用与否</a>
+  </header>
+  <div class="notice">此页为静态名录，仅展示源码中的清单数据。要发布自己的邀请码、反馈「能用 / 不能用」、或让失效邀请码自动下架，请使用上方的互动版。</div>
+  <h2 style="font-size:1.05rem">邀请码 <span id="count"></span></h2>
+  <div class="grid" id="cards"></div>
+  <footer>
+    独立社区项目，与 Muse / Meta 无关联 ·
+    <a href="https://github.com/zyj-cool/muse-invite-hub">源码</a>
+  </footer>
+</div>
+<script>
+  const fallback = { codes: [{ code:"A7MOPS", source:"GitHub", owner:"zyj-cool", note:"在加入后的 48 小时内通过「设置」兑现，双方各得 10 亿个 Muse 词元。", join_url:"https://muse.ai/join", listed_at:"2026-12-14" }] };
+  function card(x) {
+    const el = document.createElement('article'); el.className='card';
+    el.innerHTML = `<span class="meta">${x.source||'社区'} · 收录 ${x.listed_at||'-'}</span>
+      <div class="code">${x.code}</div><p class="note">${x.note||''}</p>
+      <div class="actions"><button class="btn copy" data-code="${x.code}">复制邀请码</button>
+      <a class="btn" href="${x.join_url||'https://muse.ai/join'}" target="_blank" rel="noopener">打开邀请</a></div>`;
+    return el;
+  }
+  fetch('data/invite-codes.json').then(r => { if(!r.ok) throw 0; return r.json(); })
+    .then(d => render(d)).catch(() => render(fallback));
+  function render(d) {
+    const g = document.getElementById('cards'); g.innerHTML='';
+    (d.codes||[]).forEach(x => g.appendChild(card(x)));
+    document.getElementById('count').textContent = `(${(d.codes||[]).length})`;
+    g.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(b.dataset.code); b.textContent='已复制 ✓';
+      setTimeout(()=>b.textContent='复制邀请码',1600);
+    }));
+  }
+</script>
+</body>
+</html>
